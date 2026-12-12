@@ -13,16 +13,17 @@ Let's build something.
   <label for="collapsible-cerebrum" class="lbl-toggle">cerebrum <em>(self-hosted second brain)</em></label>
   <div class="collapsible-content">
     <div class="content-inner">
-      <p>A self-hosted second brain: notes are plain markdown files on disk, cross-referenced with standard markdown links, with a visual graph of how they connect. No lock-in, the vault is just a folder.</p>
+      <p>A self-hosted second brain: notes are plain markdown files on disk, cross-referenced with markdown links or <code>[[wikilinks]]</code>, with a visual graph of how they connect. No lock-in, the vault is just a folder.</p>
       <ul>
-        <li><strong>plain-markdown vault</strong> backed by a SQLite index that can always be rebuilt from disk</li>
-        <li><strong>graph view and backlinks</strong> to see how notes connect</li>
-        <li><strong>full-text search</strong> with SQLite FTS5 and bm25 ranking</li>
-        <li><strong>three clients</strong>: a React web app, an installable PWA with offline reading, and a Tauri desktop app for Linux</li>
-        <li><strong>auth</strong> with accounts, JWT sessions, and personal API tokens</li>
-        <li><strong>CI pipeline</strong> running ruff, pylint, mypy --strict, pytest, biome, tsc, and vitest on every PR</li>
+        <li><strong>plain-markdown vaults</strong> backed by a SQLite index that can always be rebuilt from disk, with several vaults served from one server behind one login</li>
+        <li><strong>graph view, backlinks and renames</strong> that keep links working</li>
+        <li><strong>full-text search</strong> with SQLite FTS5 and bm25 ranking, <code>#tag</code> filters, a tag front page, and a task list across the vault</li>
+        <li><strong>three clients</strong>: a React web app, an installable PWA with offline reading, and Tauri desktop apps for Linux, macOS, and Windows</li>
+        <li><strong>AI assistants</strong> through a built-in MCP server, with per-account vault access, read-only tokens, and an opt-in activity log</li>
+        <li><strong>auth</strong> with accounts, JWT sessions, personal API tokens, and sign-in through any OpenID Connect provider</li>
+        <li><strong>CI pipeline</strong> running ruff, pylint, mypy --strict, pytest, biome, tsc, and vitest on every PR, with automated releases and dependency advisory scans</li>
       </ul>
-      <p>Built with Python, FastAPI, SQLite, React, TypeScript, Tauri, and Docker Compose.</p>
+      <p>Built with Python, FastAPI, SQLite, React, TypeScript, Tauri, and Docker Compose. <a href="https://piurizza.github.io/cerebrum/">Documentation</a>.</p>
       <p><a href="https://github.com/piurizza/cerebrum">github.com/piurizza/cerebrum</a></p>
     </div>
   </div>
@@ -99,6 +100,26 @@ Let's build something.
       </ul>
       <p>Built with Python 3.12, Flask, PostgreSQL, GDAL, Docker Compose, and Alembic.</p>
       <p><a href="https://github.com/piurizza/gdaf">github.com/piurizza/gdaf</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap-collabsible">
+  <input id="collapsible-med-search" class="toggle" type="checkbox">
+  <label for="collapsible-med-search" class="lbl-toggle">med-search <em>(literature screening with a local LLM)</em></label>
+  <div class="collapsible-content">
+    <div class="content-inner">
+      <p>A command-line tool that queries PubMed and classifies the articles with a local LLM. Built for systematic literature reviews, where thousands of abstracts need to be screened against specific inclusion criteria.</p>
+      <ul>
+        <li><strong>PubMed querying</strong> with any query string, extracting title, abstract, authors, journal, DOI, and publication date</li>
+        <li><strong>local LLM classification</strong> through llama.cpp: each article is marked as meeting the criteria or not, and nothing leaves your machine</li>
+        <li><strong>configurable criteria</strong>: the classification prompt lives in a TOML config or a separate text file</li>
+        <li><strong>checkpoint and resume</strong>: progress is saved after every article, so an interrupted run picks up where it stopped</li>
+        <li><strong>dry-run mode</strong> to validate the query and export unclassified articles before committing to a full run</li>
+        <li><strong>Excel export</strong> with all metadata and classification results</li>
+      </ul>
+      <p>Built with Python 3.11, llama-cpp-python, pandas, and uv.</p>
+      <p><a href="https://github.com/piurizza/med-search">github.com/piurizza/med-search</a></p>
     </div>
   </div>
 </div>
